@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JustSearch – Digital Marketing Agency</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF823F;
+      --red: #EC2323;
+      --gradient: linear-gradient(135deg, #FF823F 0%, #EC2323 100%);
+      --dark: #0A0A0C;
+      --dark-2: #111114;
+      --dark-3: #18181D;
+      --dark-4: #202028;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--dark); color: #F0EEE8; overflow-x: hidden; }
+
+    /* Gradient utilities */
+    .grad-text {
+      background: linear-gradient(135deg, #FF823F 0%, #EC2323 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-bg { background: linear-gradient(135deg, #FF823F 0%, #EC2323 100%); }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(28px, -18px) scale(1.04); }
+      66%       { transform: translate(-18px, 14px) scale(0.97); }
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%       { transform: translateY(-10px) rotate(-2deg); }
+    }
+    @keyframes badgeBounce2 {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50%       { transform: translateY(-8px) rotate(2deg); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes scrollIndicator {
+      0%   { opacity: 0; transform: translateY(-6px); }
+      50%  { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(6px); }
+    }
+    @keyframes searchGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,130,63,0.35); }
+      50%       { box-shadow: 0 0 0 12px rgba(255,130,63,0); }
+    }
+    @keyframes lineGrow {
+      from { height: 0; }
+      to   { height: 100%; }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: 0.6; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Hero stagger */
+    .h1 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.05s; }
+    .h2 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.18s; }
+    .h3 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.31s; }
+    .h4 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.44s; }
+    .h5 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.57s; }
+    .h6 { animation: fadeUp .9s cubic-bezier(.22,.68,0,1.2) both; animation-delay: 0.70s; }
+
+    .orb1 { animation: orbFloat 14s ease-in-out infinite; }
+    .orb2 { animation: orbFloat 18s ease-in-out infinite reverse; animation-delay: -6s; }
+    .orb3 { animation: orbFloat 11s ease-in-out infinite; animation-delay: -4s; }
+
+    .badge-a { animation: badgeBounce  3.2s ease-in-out infinite; }
+    .badge-b { animation: badgeBounce2 4.0s ease-in-out infinite; animation-delay: -1.5s; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .rd1 { transition-delay: .08s; }
+    .rd2 { transition-delay: .16s; }
+    .rd3 { transition-delay: .24s; }
+    .rd4 { transition-delay: .32s; }
+    .rd5 { transition-delay: .40s; }
+    .rd6 { transition-delay: .48s; }
+
+    /* Ticker */
+    .ticker-track { animation: ticker 32s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+
+    /* Nav */
+    #navbar {
+      background: #ffffff;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      transition: box-shadow .3s ease;
+    }
+    #navbar.scrolled {
+      box-shadow: 0 2px 24px rgba(0,0,0,0.10);
+    }
+    .nav-link {
+      color: #1a1a1a;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #FF823F, #EC2323);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* CTA button */
+    .btn-primary {
+      background: linear-gradient(135deg, #FF823F, #EC2323);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+      box-shadow: 0 4px 18px rgba(236,35,35,0.32), 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(236,35,35,0.42), 0 4px 10px rgba(0,0,0,0.25);
+      opacity: .95;
+    }
+    .btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(236,35,35,0.2); }
+
+    /* Outline button */
+    .btn-outline {
+      border: 1.5px solid rgba(255,130,63,0.45);
+      color: #FF823F;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255,130,63,0.08);
+      border-color: #FF823F;
+      transform: translateY(-1px);
+    }
+    .btn-outline:active { transform: translateY(0); }
+
+    /* Service card */
+    .scard {
+      background: #111114;
+      border: 1px solid rgba(255,130,63,0.10);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .scard:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255,130,63,0.38);
+      box-shadow: 0 24px 48px -12px rgba(255,130,63,0.12), 0 4px 12px -2px rgba(0,0,0,0.4);
+    }
+    .scard-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(255,130,63,0.10);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: background .3s ease;
+    }
+    .scard:hover .scard-icon { background: rgba(255,130,63,0.18); }
+
+    /* Stat card */
+    .stat-card {
+      background: #111114;
+      border: 1px solid rgba(255,130,63,0.10);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -10px rgba(255,130,63,0.12);
+    }
+    .stat-num {
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: inline;
+    }
+
+    /* Process step */
+    .pstep {
+      background: #111114;
+      border: 1px solid rgba(255,130,63,0.10);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .pstep:hover { transform: translateX(8px); border-color: rgba(255,130,63,0.28); }
+
+    /* Testimonial */
+    .tcard {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .tcard:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.10);
+    }
+
+    /* Form inputs */
+    .form-input {
+      background: #1A1A20;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #F0EEE8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+      transition: border-color .2s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-input::placeholder { color: rgba(240,238,232,0.35); }
+    .form-input:focus { border-color: rgba(255,130,63,0.5); }
+
+    /* Chip/tag */
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: #FF823F;
+      background: rgba(255,130,63,0.10);
+      border-radius: 20px;
+      padding: 4px 11px;
+      display: inline-block;
+    }
+
+    /* Eyebrow badge */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255,130,63,0.08);
+      border: 1px solid rgba(255,130,63,0.22);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FF823F;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .dot-live {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF823F, #EC2323);
+      display: inline-block;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    /* Stars */
+    .star { color: #FF823F; }
+
+    /* Mobile nav */
+    .mnav {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, opacity .35s ease;
+      opacity: 0;
+    }
+    .mnav.open { max-height: 420px; opacity: 1; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #FF823F; border-radius: 4px; }
+
+    /* Grid bg pattern */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,130,63,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,130,63,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Search card animations */
+    .result-highlight {
+      background: rgba(255,130,63,0.07);
+      border: 1px solid rgba(255,130,63,0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .result-dim {
+      background: #1A1A20;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    /* Section spacer */
+    section { position: relative; }
+
+    /* Noise */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .4;
+    }
+
+    /* Responsive helpers */
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr !important; }
+      .mock-card { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav id="navbar" style="position:fixed;top:0;left:0;right:0;z-index:100;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;">
+      <img src="brand_assets/just search logo .png" alt="JustSearch" style="height:54px;width:auto;">
+
+      <!-- Desktop links -->
+      <div style="display:flex;align-items:center;gap:32px;" class="hidden md:flex">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process"  class="nav-link">Process</a>
+        <a href="#results"  class="nav-link">Results</a>
+        <a href="#reviews"  class="nav-link">Reviews</a>
+        <a href="#contact" class="btn-primary" style="padding:10px 22px;border-radius:999px;font-size:0.875rem;">
+          Get Started
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="ham" style="display:none;background:none;border:none;cursor:pointer;padding:4px;" class="md:hidden block">
+        <svg width="22" height="22" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mnav" class="mnav" style="background:#fff;border-top:1px solid rgba(0,0,0,0.06);">
+      <div style="padding:16px 24px 20px;display:flex;flex-direction:column;gap:14px;">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process"  class="nav-link">Process</a>
+        <a href="#results"  class="nav-link">Results</a>
+        <a href="#reviews"  class="nav-link">Reviews</a>
+        <a href="#contact" class="btn-primary" style="padding:12px 20px;border-radius:12px;text-align:center;justify-content:center;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section style="min-height:100vh;padding-top:68px;background:var(--dark);overflow:hidden;display:flex;align-items:center;position:relative;">
+
+    <!-- Shader animation background -->
+    <div id="shader-bg" style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;"></div>
+
+    <!-- Grid bg -->
+    <div class="grid-bg" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
+
+    <!-- Orbs -->
+    <div class="orb1" style="position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,130,63,.13) 0%,transparent 68%);top:-160px;right:-160px;pointer-events:none;z-index:1;"></div>
+    <div class="orb2" style="position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(236,35,35,.10) 0%,transparent 68%);bottom:-120px;left:-160px;pointer-events:none;z-index:1;"></div>
+    <div class="orb3" style="position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,130,63,.08) 0%,transparent 68%);top:55%;left:42%;pointer-events:none;z-index:1;"></div>
+
+    <div style="max-width:1200px;margin:0 auto;padding:60px 24px 80px;width:100%;position:relative;z-index:2;">
+      <div class="hero-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;">
+
+        <!-- Left: copy -->
+        <div>
+          <div class="eyebrow h1">
+            <span class="dot-live"></span>
+            Digital Marketing Experts
+          </div>
+
+          <h1 class="h2" style="font-size:clamp(2.6rem,5.2vw,4.4rem);font-weight:900;line-height:1.08;letter-spacing:-0.03em;margin-bottom:20px;">
+            Dominate Search.<br>
+            <span class="grad-text">Drive Growth.</span><br>
+            Get Found Fast.
+          </h1>
+
+          <p class="h3" style="font-size:1.05rem;color:rgba(240,238,232,.58);line-height:1.72;max-width:460px;margin-bottom:32px;">
+            JustSearch delivers ROI-driven digital marketing strategies that get your business to the top of search results — and keep it there.
+          </p>
+
+          <div class="h4" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:36px;">
+            <a href="#contact" class="btn-primary" style="padding:14px 28px;border-radius:999px;font-size:0.95rem;">
+              Start Growing Today
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-outline" style="padding:14px 28px;border-radius:999px;font-size:0.95rem;">
+              Our Services
+            </a>
+          </div>
+
+          <!-- Social proof -->
+          <div class="h5" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="display:flex;margin-right:4px;">
+                <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FF823F,#EC2323);border:2.5px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-left:-8px;">M</div>
+                <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#EC2323,#b81c1c);border:2.5px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-left:-8px;">S</div>
+                <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff9a5c,#FF823F);border:2.5px solid var(--dark);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-left:-8px;">R</div>
+              </div>
+              <span style="font-size:0.82rem;color:rgba(240,238,232,.45);">200+ happy clients</span>
+            </div>
+
+            <div style="width:1px;height:22px;background:rgba(255,255,255,.1);"></div>
+
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="display:flex;gap:2px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <span style="font-size:0.82rem;color:rgba(240,238,232,.45);">5.0 avg. rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: search mockup -->
+        <div class="mock-card h6" style="position:relative;display:flex;justify-content:center;align-items:center;">
+
+          <!-- Main card -->
+          <div style="background:#111114;border:1px solid rgba(255,130,63,.18);border-radius:22px;padding:28px;width:100%;max-width:430px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,130,63,.06);position:relative;z-index:2;">
+
+            <!-- Browser chrome -->
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:20px;">
+              <div style="width:10px;height:10px;border-radius:50%;background:#EC2323;opacity:.8;"></div>
+              <div style="width:10px;height:10px;border-radius:50%;background:#FF823F;opacity:.8;"></div>
+              <div style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);"></div>
+              <div style="flex:1;background:#18181D;border-radius:6px;padding:5px 12px;margin-left:6px;font-size:10.5px;color:rgba(255,255,255,.3);">🔒 google.com/search?q=digital+marketing+agency</div>
+            </div>
+
+            <!-- Search bar -->
+            <div style="background:#18181D;border:1px solid rgba(255,130,63,.22);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:18px;animation:searchGlow 2.8s ease-in-out infinite;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <span style="font-size:0.875rem;color:rgba(255,255,255,.82);font-weight:500;">digital marketing agency near me</span>
+              <span style="animation:blink .9s ease-in-out infinite;color:#FF823F;font-weight:300;margin-left:1px;">|</span>
+            </div>
+
+            <!-- Results -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+
+              <!-- #1 — JustSearch -->
+              <div class="result-highlight">
+                <div style="position:absolute;top:10px;right:12px;background:linear-gradient(135deg,#FF823F,#EC2323);color:#fff;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;">Ad #1</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.35);margin-bottom:3px;">justsearch.com.au</div>
+                <div style="font-size:0.88rem;font-weight:800;color:#FF823F;margin-bottom:4px;">JustSearch — #1 Digital Marketing Agency</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.48);">Get found by customers who matter. SEO, PPC & Social.</div>
+              </div>
+
+              <!-- #2 -->
+              <div class="result-dim">
+                <div style="font-size:10.5px;color:rgba(255,255,255,.25);margin-bottom:3px;">competitor-agency.com.au</div>
+                <div style="font-size:0.88rem;font-weight:600;color:rgba(255,255,255,.38);margin-bottom:4px;">Generic Digital Agency – Contact Us</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.25);">Standard services for any business type.</div>
+              </div>
+
+              <!-- #3 -->
+              <div class="result-dim">
+                <div style="font-size:10.5px;color:rgba(255,255,255,.25);margin-bottom:3px;">another-agency.com</div>
+                <div style="font-size:0.88rem;font-weight:600;color:rgba(255,255,255,.28);margin-bottom:4px;">Marketing Solutions – We Do It All</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.22);">Call now for a free quote today.</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Floating badge A — traffic -->
+          <div class="badge-a" style="position:absolute;top:-18px;right:-14px;background:#111114;border:1px solid rgba(255,130,63,.3);border-radius:14px;padding:12px 18px;box-shadow:0 10px 28px rgba(0,0,0,.5);z-index:3;">
+            <div style="font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#FF823F,#EC2323);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">+340%</div>
+            <div style="font-size:10.5px;color:rgba(240,238,232,.45);margin-top:2px;">avg. traffic increase</div>
+          </div>
+
+          <!-- Floating badge B — rank -->
+          <div class="badge-b" style="position:absolute;bottom:-14px;left:-18px;background:#111114;border:1px solid rgba(255,130,63,.3);border-radius:14px;padding:11px 16px;box-shadow:0 10px 28px rgba(0,0,0,.5);z-index:3;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 2s ease-in-out infinite;flex-shrink:0;"></div>
+              <span style="font-size:0.8rem;font-weight:700;color:rgba(240,238,232,.82);">Rank #1 in 90 days</span>
+            </div>
+          </div>
+
+          <!-- Decorative ring -->
+          <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(255,130,63,.08);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:rotateSlow 30s linear infinite;"></div>
+          <div style="position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed rgba(255,130,63,.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:rotateSlow 45s linear infinite reverse;"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <span style="font-size:0.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,238,232,.3);">Scroll</span>
+      <div style="width:20px;height:32px;border:1.5px solid rgba(255,130,63,.25);border-radius:999px;display:flex;justify-content:center;padding-top:5px;">
+        <div style="width:3px;height:8px;background:linear-gradient(to bottom,#FF823F,#EC2323);border-radius:2px;animation:scrollIndicator 1.6s ease-in-out infinite;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ TICKER ═══════════════════════════ -->
+  <div style="background:linear-gradient(135deg,#FF823F,#EC2323);padding:13px 0;overflow:hidden;">
+    <div class="ticker-track" style="display:flex;width:max-content;white-space:nowrap;">
+      <!-- Duplicate for seamless loop -->
+      <div style="display:flex;align-items:center;">
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">SEO OPTIMISATION</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">GOOGLE ADS · PPC</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">SOCIAL MEDIA MARKETING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">LOCAL SEO</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">CONTENT STRATEGY</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">WEB DESIGN & CRO</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">EMAIL MARKETING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">ANALYTICS & REPORTING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <!-- Second pass for seamless -->
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">SEO OPTIMISATION</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">GOOGLE ADS · PPC</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">SOCIAL MEDIA MARKETING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">LOCAL SEO</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">CONTENT STRATEGY</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">WEB DESIGN & CRO</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">EMAIL MARKETING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+        <span style="font-size:.78rem;font-weight:800;letter-spacing:.10em;color:rgba(255,255,255,.92);padding:0 28px;">ANALYTICS & REPORTING</span>
+        <span style="color:rgba(255,255,255,.45);font-size:.8rem;">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
+  <section id="services" style="padding:100px 0;background:var(--dark);">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+      <div class="reveal" style="text-align:center;margin-bottom:60px;">
+        <div class="eyebrow" style="margin-bottom:16px;">What We Do</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-0.025em;margin-bottom:16px;">
+          Everything You Need to <span class="grad-text">Dominate Online</span>
+        </h2>
+        <p style="font-size:1rem;color:rgba(240,238,232,.5);max-width:500px;margin:0 auto;line-height:1.72;">
+          End-to-end digital marketing solutions that drive real, measurable results for businesses of all sizes.
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;">
+
+        <!-- SEO -->
+        <div class="scard reveal rd1">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Search Engine Optimisation</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Rank #1 on Google with data-driven strategies. We audit, optimise, and build lasting authority for your site.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">Technical SEO</span>
+            <span class="chip">Link Building</span>
+            <span class="chip">On-Page</span>
+          </div>
+        </div>
+
+        <!-- PPC -->
+        <div class="scard reveal rd2">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Google Ads (PPC)</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Instant visibility with precision-targeted campaigns. Every dollar tracked, every conversion counted.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">Search Ads</span>
+            <span class="chip">Display</span>
+            <span class="chip">Remarketing</span>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="scard reveal rd3">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Social Media Marketing</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Build brand authority and engage your audience with compelling social strategies across all major platforms.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">Meta Ads</span>
+            <span class="chip">Instagram</span>
+            <span class="chip">LinkedIn</span>
+          </div>
+        </div>
+
+        <!-- Local SEO -->
+        <div class="scard reveal rd4">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Local SEO</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Own your local market. We optimise your Google Business Profile and citations to dominate local searches.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">Google Maps</span>
+            <span class="chip">Citations</span>
+            <span class="chip">Reviews</span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="scard reveal rd5">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Content Marketing</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Strategic content that ranks, converts, and builds authority — blogs, landing pages, and more.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">Blog Writing</span>
+            <span class="chip">Copywriting</span>
+            <span class="chip">Strategy</span>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="scard reveal rd6">
+          <div class="scard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF823F" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3 style="font-size:1.12rem;font-weight:800;margin-bottom:10px;">Analytics & Reporting</h3>
+          <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:18px;">Transparent, actionable reporting. Know exactly what's working and why — every single month.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="chip">GA4</span>
+            <span class="chip">Dashboards</span>
+            <span class="chip">ROI Tracking</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ STATS ═══════════════════════════ -->
+  <section id="results" style="padding:100px 0;background:#0D0D10;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,130,63,.06) 0%,transparent 65%);pointer-events:none;"></div>
+
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;position:relative;">
+
+      <div class="reveal" style="text-align:center;margin-bottom:60px;">
+        <div class="eyebrow">By The Numbers</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-0.025em;">
+          Results That <span class="grad-text">Speak for Themselves</span>
+        </h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+        <div class="stat-card reveal rd1">
+          <div style="margin-bottom:6px;">
+            <span class="stat-num grad-text" data-target="200">0</span><span style="font-size:2rem;font-weight:900;color:#FF823F;">+</span>
+          </div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(240,238,232,.75);margin-bottom:4px;">Clients Served</div>
+          <div style="font-size:0.78rem;color:rgba(240,238,232,.3);">Across Australia & NZ</div>
+        </div>
+
+        <div class="stat-card reveal rd2">
+          <div style="margin-bottom:6px;">
+            <span class="stat-num grad-text" data-target="340">0</span><span style="font-size:2rem;font-weight:900;color:#FF823F;">%</span>
+          </div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(240,238,232,.75);margin-bottom:4px;">Avg. Traffic Increase</div>
+          <div style="font-size:0.78rem;color:rgba(240,238,232,.3);">Within first 6 months</div>
+        </div>
+
+        <div class="stat-card reveal rd3">
+          <div style="margin-bottom:6px;">
+            <span class="stat-num grad-text" data-target="98">0</span><span style="font-size:2rem;font-weight:900;color:#FF823F;">%</span>
+          </div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(240,238,232,.75);margin-bottom:4px;">Client Retention</div>
+          <div style="font-size:0.78rem;color:rgba(240,238,232,.3);">Industry-leading loyalty</div>
+        </div>
+
+        <div class="stat-card reveal rd4">
+          <div style="margin-bottom:6px;">
+            <span class="stat-num grad-text" data-target="5">0</span><span style="font-size:2rem;font-weight:900;color:#FF823F;">★</span>
+          </div>
+          <div style="font-size:1rem;font-weight:700;color:rgba(240,238,232,.75);margin-bottom:4px;">Average Rating</div>
+          <div style="font-size:0.78rem;color:rgba(240,238,232,.3);">Verified Google Reviews</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ PROCESS ═══════════════════════════ -->
+  <section id="process" style="padding:100px 0;background:var(--dark);">
+    <div class="grid-bg" style="position:absolute;inset:0;pointer-events:none;opacity:.5;"></div>
+
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;position:relative;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="hero-grid">
+
+        <!-- Left -->
+        <div class="reveal">
+          <div class="eyebrow">How It Works</div>
+          <h2 style="font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-0.025em;margin-bottom:16px;">
+            A Simple Process.<br><span class="grad-text">Extraordinary Results.</span>
+          </h2>
+          <p style="font-size:1rem;color:rgba(240,238,232,.5);line-height:1.72;margin-bottom:32px;">
+            We've refined our approach to deliver maximum ROI with minimum friction. From your first call to your first #1 ranking.
+          </p>
+          <a href="#contact" class="btn-primary" style="padding:14px 28px;border-radius:999px;font-size:0.95rem;">
+            Start Your Journey
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Right: steps -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+
+          <div class="pstep reveal rd1">
+            <div style="min-width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#FF823F,#EC2323);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;">01</div>
+            <div>
+              <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Discovery & Audit</h4>
+              <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.65;">We deep-dive into your business, competitors, and current performance to uncover every growth opportunity.</p>
+            </div>
+          </div>
+
+          <div class="pstep reveal rd2">
+            <div style="min-width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#FF823F,#EC2323);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;">02</div>
+            <div>
+              <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Strategy & Roadmap</h4>
+              <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.65;">A custom, data-backed plan tailored to your goals, budget, and audience — no cookie-cutter templates.</p>
+            </div>
+          </div>
+
+          <div class="pstep reveal rd3">
+            <div style="min-width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#FF823F,#EC2323);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;">03</div>
+            <div>
+              <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Execute & Optimise</h4>
+              <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.65;">Precision execution with continuous A/B testing and optimisation to push performance further, month after month.</p>
+            </div>
+          </div>
+
+          <div class="pstep reveal rd4">
+            <div style="min-width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#FF823F,#EC2323);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:#fff;">04</div>
+            <div>
+              <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:6px;">Report & Scale</h4>
+              <p style="font-size:0.875rem;color:rgba(240,238,232,.5);line-height:1.65;">Clear monthly reports with real metrics. As you grow, we scale your campaigns to match your ambitions.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ REVIEWS ═══════════════════════════ -->
+  <section id="reviews" style="padding:100px 0;background:#F7F6F2;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+      <div class="reveal" style="text-align:center;margin-bottom:60px;">
+        <div class="eyebrow" style="background:rgba(255,130,63,.08);border-color:rgba(255,130,63,.2);">Client Reviews</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-0.025em;color:#0A0A0C;">
+          Don't Take Our Word <span class="grad-text">For It</span>
+        </h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+
+        <div class="tcard reveal rd1">
+          <div style="display:flex;gap:3px;margin-bottom:16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.95rem;color:#2a2a2a;line-height:1.72;margin-bottom:22px;">"JustSearch took us from page 3 to position #1 on Google in under 4 months. Our leads tripled. Absolutely game-changing for our plumbing business."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF823F,#EC2323);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;">M</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:800;color:#111;">Michael Torres</div>
+              <div style="font-size:0.78rem;color:#888;">Torres Plumbing Services</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard reveal rd2">
+          <div style="display:flex;gap:3px;margin-bottom:16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.95rem;color:#2a2a2a;line-height:1.72;margin-bottom:22px;">"Our Google Ads ROI went from 1.8x to 6.2x in just three months. The team is transparent, responsive, and genuinely passionate about results."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#EC2323,#b81c1c);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;">S</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:800;color:#111;">Sarah Nguyen</div>
+              <div style="font-size:0.78rem;color:#888;">LuxeSkin Clinic</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcard reveal rd3">
+          <div style="display:flex;gap:3px;margin-bottom:16px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF823F"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p style="font-size:0.95rem;color:#2a2a2a;line-height:1.72;margin-bottom:22px;">"We'd tried 3 agencies before JustSearch. Within 6 weeks we were ranking for every major keyword in our city. Should have come here first."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff9a5c,#FF823F);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;">R</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:800;color:#111;">Rachel Chen</div>
+              <div style="font-size:0.78rem;color:#888;">Chen & Associates Law</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CTA / CONTACT ═══════════════════════════ -->
+  <section id="contact" style="padding:120px 0;background:var(--dark);overflow:hidden;">
+    <div class="grid-bg" style="position:absolute;inset:0;pointer-events:none;"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,130,63,.07) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(236,35,35,.06) 0%,transparent 60%);pointer-events:none;"></div>
+
+    <div style="max-width:640px;margin:0 auto;padding:0 24px;text-align:center;position:relative;">
+
+      <div class="reveal">
+        <div class="eyebrow" style="margin-bottom:20px;">Free Strategy Session</div>
+        <h2 style="font-size:clamp(2rem,5vw,3.6rem);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:18px;">
+          Ready to Rank #1<br>and <span class="grad-text">Grow Your Business?</span>
+        </h2>
+        <p style="font-size:1rem;color:rgba(240,238,232,.5);max-width:480px;margin:0 auto 44px;line-height:1.72;">
+          Book a free 30-minute strategy call. No fluff, no hard sell — just actionable insights you can use immediately.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal" style="background:#111114;border:1px solid rgba(255,130,63,.14);border-radius:24px;padding:36px;">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+          <input type="text"  class="form-input" placeholder="Your Name">
+          <input type="email" class="form-input" placeholder="Business Email">
+        </div>
+
+        <input type="text" class="form-input" placeholder="Website / Business Name" style="margin-bottom:12px;">
+
+        <select class="form-input" style="margin-bottom:20px;color:rgba(240,238,232,.38);">
+          <option value="" disabled selected>What service are you interested in?</option>
+          <option style="color:#F0EEE8;background:#111114;">SEO Optimisation</option>
+          <option style="color:#F0EEE8;background:#111114;">Google Ads (PPC)</option>
+          <option style="color:#F0EEE8;background:#111114;">Social Media Marketing</option>
+          <option style="color:#F0EEE8;background:#111114;">Local SEO</option>
+          <option style="color:#F0EEE8;background:#111114;">Full Digital Marketing Package</option>
+        </select>
+
+        <button class="btn-primary" style="width:100%;padding:15px 24px;border-radius:14px;font-size:1rem;justify-content:center;">
+          Book My Free Strategy Session
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <p style="font-size:0.76rem;color:rgba(240,238,232,.28);margin-top:14px;">No obligation. No credit card. Just real, actionable insights.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ TEAM ═══════════════════════════ -->
+  <section id="team" style="padding:100px 0 0;background:#0D0D10;overflow:hidden;position:relative;">
+
+    <!-- Subtle radial glow -->
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,130,63,.07) 0%,transparent 65%);pointer-events:none;"></div>
+
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;position:relative;">
+
+      <!-- Header -->
+      <div class="reveal" style="text-align:center;margin-bottom:56px;">
+        <div class="eyebrow">Meet The Team</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,3rem);font-weight:900;letter-spacing:-0.025em;margin-bottom:16px;">
+          The People Behind <span class="grad-text">Your Growth</span>
+        </h2>
+        <p style="font-size:1rem;color:rgba(240,238,232,.5);max-width:480px;margin:0 auto;line-height:1.72;">
+          A passionate team of digital marketing specialists, strategists, and creatives — all focused on one thing: getting you results.
+        </p>
+      </div>
+
+      <!-- Stats row -->
+      <div class="reveal" style="display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:56px;">
+        <div style="text-align:center;">
+          <div style="font-size:2rem;font-weight:900;background:linear-gradient(135deg,#FF823F,#EC2323);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">15+</div>
+          <div style="font-size:0.82rem;color:rgba(240,238,232,.45);margin-top:4px;font-weight:500;">Team Members</div>
+        </div>
+        <div style="width:1px;background:rgba(255,130,63,.15);align-self:stretch;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;font-weight:900;background:linear-gradient(135deg,#FF823F,#EC2323);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">8+</div>
+          <div style="font-size:0.82rem;color:rgba(240,238,232,.45);margin-top:4px;font-weight:500;">Years Combined Experience</div>
+        </div>
+        <div style="width:1px;background:rgba(255,130,63,.15);align-self:stretch;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;font-weight:900;background:linear-gradient(135deg,#FF823F,#EC2323);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">24/7</div>
+          <div style="font-size:0.82rem;color:rgba(240,238,232,.45);margin-top:4px;font-weight:500;">Dedicated Support</div>
+        </div>
+        <div style="width:1px;background:rgba(255,130,63,.15);align-self:stretch;"></div>
+        <div style="text-align:center;">
+          <div style="font-size:2rem;font-weight:900;background:linear-gradient(135deg,#FF823F,#EC2323);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">AU</div>
+          <div style="font-size:0.82rem;color:rgba(240,238,232,.45);margin-top:4px;font-weight:500;">Australia Based</div>
+        </div>
+      </div>
+
+      <!-- Team photo — sits flush at bottom, fades into section bg -->
+      <div class="reveal" style="position:relative;max-width:900px;margin:0 auto;">
+
+        <!-- Gradient overlay fading photo into background at bottom -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:38%;background:linear-gradient(to bottom,transparent,#0D0D10);z-index:2;pointer-events:none;border-radius:0 0 24px 24px;"></div>
+
+        <!-- Subtle border glow frame -->
+        <div style="position:absolute;inset:-1px;border-radius:28px;background:linear-gradient(135deg,rgba(255,130,63,.25),rgba(236,35,35,.15),rgba(255,130,63,.1));z-index:0;"></div>
+
+        <div style="position:relative;z-index:1;border-radius:26px;overflow:hidden;background:#111114;">
+          <img
+            src="brand_assets/team photography.png"
+            alt="JustSearch Team"
+            style="width:100%;display:block;object-fit:cover;object-position:center top;"
+          >
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer style="background:#070709;border-top:1px solid rgba(255,255,255,.05);padding:60px 0 28px;">
+    <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:48px;" class="hero-grid">
+
+        <!-- Brand -->
+        <div>
+          <img src="brand_assets/just search logo .png" alt="JustSearch" style="height:34px;width:auto;margin-bottom:16px;filter:brightness(0) invert(1);">
+          <p style="font-size:0.875rem;color:rgba(255,255,255,.35);line-height:1.72;max-width:280px;">Australia's results-driven digital marketing agency. We turn searches into customers.</p>
+          <div style="display:flex;gap:10px;margin-top:20px;">
+            <a href="#" style="width:36px;height:36px;border-radius:9px;background:#111114;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,130,63,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(255,255,255,.45)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" style="width:36px;height:36px;border-radius:9px;background:#111114;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,130,63,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" style="width:36px;height:36px;border-radius:9px;background:#111114;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(255,130,63,.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h5 style="font-size:0.78rem;font-weight:800;color:rgba(255,255,255,.55);letter-spacing:.09em;text-transform:uppercase;margin-bottom:18px;">Services</h5>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">SEO Optimisation</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Google Ads (PPC)</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Social Media</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Local SEO</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Content Marketing</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h5 style="font-size:0.78rem;font-weight:800;color:rgba(255,255,255,.55);letter-spacing:.09em;text-transform:uppercase;margin-bottom:18px;">Company</h5>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">About Us</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Case Studies</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Blog</a></li>
+            <li><a href="#" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Careers</a></li>
+            <li><a href="#contact" style="font-size:0.875rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FF823F'" onmouseout="this.style.color='rgba(255,255,255,.35)'">Contact</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.78rem;color:rgba(255,255,255,.22);">© 2026 JustSearch. All rights reserved.</span>
+        <div style="display:flex;gap:20px;">
+          <a href="#" style="font-size:0.78rem;color:rgba(255,255,255,.22);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,130,63,.7)'" onmouseout="this.style.color='rgba(255,255,255,.22)'">Privacy Policy</a>
+          <a href="#" style="font-size:0.78rem;color:rgba(255,255,255,.22);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,130,63,.7)'" onmouseout="this.style.color='rgba(255,255,255,.22)'">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // ── Navbar scroll ──────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ── Mobile nav ────────────────────────────────────
+    const ham  = document.getElementById('ham');
+    const mnav = document.getElementById('mnav');
+    ham.addEventListener('click', () => mnav.classList.toggle('open'));
+    document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => mnav.classList.remove('open')));
+
+    // ── Smooth scroll ─────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // ── Scroll reveal ─────────────────────────────────
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // ── Animated counters ─────────────────────────────
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el     = entry.target;
+        const target = +el.dataset.target;
+        const dur    = 2000;
+        const start  = performance.now();
+        const tick   = now => {
+          const p = Math.min((now - start) / dur, 1);
+          const e = 1 - Math.pow(1 - p, 4);       // ease-out quartic
+          el.textContent = Math.round(e * target);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        };
+        requestAnimationFrame(tick);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stat-num').forEach(el => co.observe(el));
+
+    // ── Hamburger display fix ─────────────────────────
+    if (window.innerWidth < 768) ham.style.display = 'block';
+    window.addEventListener('resize', () => {
+      ham.style.display = window.innerWidth < 768 ? 'block' : 'none';
+    });
+  </script>
+
+  <!-- ── Warp shader animation (@paper-design/shaders) ──────────── -->
+  <script type="module">
+    import {
+      ShaderMount,
+      warpFragmentShader,
+      getShaderColorFromString,
+      getShaderNoiseTexture,
+      WarpPatterns,
+      ShaderFitOptions,
+    } from '/node_modules/@paper-design/shaders/dist/index.js';
+
+    const container = document.getElementById('shader-bg');
+    if (!container) throw new Error('shader-bg not found');
+
+    // Brand palette: warm dark → medium red → brand red → brand orange → light peach
+    const colors = [
+      '#2A0A0A',   // warm dark base
+      '#8C1A1A',   // medium red
+      '#EC2323',   // brand red
+      '#FF823F',   // brand orange
+      '#FFB07A',   // light peach
+    ];
+
+    const uniforms = {
+      // Color & effect
+      u_colors:          colors.map(getShaderColorFromString),
+      u_colorsCount:     colors.length,
+      u_proportion:      0.45,
+      u_softness:        1,
+      u_distortion:      0.25,
+      u_swirl:           0.8,
+      u_swirlIterations: 10,
+      u_shape:           WarpPatterns.checks,
+      u_shapeScale:      0.1,
+      u_noiseTexture:    getShaderNoiseTexture(),
+      // Sizing / transform
+      u_scale:           1,
+      u_rotation:        0,
+      u_fit:             ShaderFitOptions.none,
+      u_offsetX:         0,
+      u_offsetY:         0,
+      u_originX:         0.5,
+      u_originY:         0.5,
+      u_worldWidth:      0,
+      u_worldHeight:     0,
+    };
+
+    // ShaderMount(parent, fragmentShader, uniforms, glContextAttribs, speed, frame)
+    new ShaderMount(container, warpFragmentShader, uniforms, {}, 1, 0);
+  </script>
+</body>
+</html>
